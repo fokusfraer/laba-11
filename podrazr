@@ -1,0 +1,68 @@
+#include <iostream>
+#include "sorts.h"
+using namespace std;
+
+
+void podrazr_asc(int* mass, int n) {
+    if (n > 1) {
+        int mn = mass[0];//самое маленькое число в массиве
+        int mx = mass[0];//самое большое число в массиве
+        for (int i = 1; i < n; i++) {
+            if (mass[i] < mn)
+                mn = mass[i];
+            if (mass[i] > mx)
+                mx = mass[i];
+        }
+        long long maxsdvig = (long long)mx - mn;//самое большое число
+        int* tmp = new int[n];
+        for (long long razr = 1; maxsdvig / razr > 0; razr = razr * 10) {
+            int kol[10] = { 0 };
+            for (int i = 0; i < n; i++) {
+                int d = (int)((((long long)mass[i] - mn) / razr) % 10);//цифра числа в нужном разряде
+                kol[d]++;
+            }
+            for (int d = 1; d < 10; d++)//складываем счетчики, чтобы узнать, где кончается каждая группа
+                kol[d] = kol[d] + kol[d - 1];
+            for (int i = n - 1; i >= 0; i--) {
+                int d = (int)((((long long)mass[i] - mn) / razr) % 10);
+                kol[d]--;
+                tmp[kol[d]] = mass[i];
+            }
+            for (int i = 0; i < n; i++)
+                mass[i] = tmp[i];
+        }
+        delete[] tmp;
+    }
+}
+
+void podrazr_desc(int* mass, int n) {
+    if (n > 1) {
+        int mn = mass[0];//самое маленькое число в массиве
+        int mx = mass[0];//самое большое число в массиве
+        for (int i = 1; i < n; i++) {
+            if (mass[i] < mn)
+                mn = mass[i];
+            if (mass[i] > mx)
+                mx = mass[i];
+        }
+        long long maxsdvig = (long long)mx - mn;//самое большое число
+        int* tmp = new int[n];
+        for (long long razr = 1; maxsdvig / razr > 0; razr = razr * 10) {
+            int kol[10] = { 0 };
+            for (int i = 0; i < n; i++) {
+                int d = (int)((((long long)mass[i] - mn) / razr) % 10);
+                kol[d]++;
+            }
+            for (int d = 8; d >= 0; d--)
+                kol[d] = kol[d] + kol[d + 1];
+            for (int i = n - 1; i >= 0; i--) {
+                int d = (int)((((long long)mass[i] - mn) / razr) % 10);//цифра числа в нужном разряде
+                kol[d]--;
+                tmp[kol[d]] = mass[i];//ставим число в конец своей группы
+            }
+            for (int i = 0; i < n; i++)
+                mass[i] = tmp[i];
+        }
+        delete[] tmp;
+    }
+}
