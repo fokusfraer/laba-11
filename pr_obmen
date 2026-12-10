@@ -1,0 +1,25 @@
+#include <iostream>
+#include "sorts.h"
+using namespace std;
+
+
+void pr_obmen_asc(int* mass, int n) {
+    for (int i = 0; i < n - 1; i++)//после каждого прохода самое большое число  в конец
+        for (int j = 0; j < n - 1 - i; j++)//числа по парам
+            if (mass[j] > mass[j + 1]) {
+                int t = mass[j];//меняем два числа местами через третью переменную
+                mass[j] = mass[j + 1];
+                mass[j + 1] = t;
+            }
+}
+
+
+void pr_obmen_desc(int* mass, int n) {
+    for (int i = 0; i < n - 1; i++)//после каждого прохода самое маленькое число  в конец
+        for (int j = 0; j < n - 1 - i; j++)//числа по парам
+            if (mass[j] < mass[j + 1]) {
+                int t = mass[j];//меняем два числа местами через третью переменную
+                mass[j] = mass[j + 1];
+                mass[j + 1] = t;
+            }
+}
