@@ -1,0 +1,26 @@
+#pragma once
+
+
+// метод пузырька 
+void pr_obmen_asc(int* mass, int n);//от меньшего к большему
+void pr_obmen_desc(int* mass, int n);//от большего к меньшему
+
+// простые вставки
+void pr_vst_asc(int* mass, int n);//от меньшего к большему
+void pr_vst_desc(int* mass, int n);//от большего к меньшему
+
+// вставки с двоичным поиском места
+void bin_vst_asc(int* mass, int n);//от меньшего к большему
+void bin_vst_desc(int* mass, int n);//от большего к меньшему
+
+// квадратичный выбор
+void kv_vibor_asc(int* mass, int n);//от меньшего к большему
+void kv_vibor_desc(int* mass, int n);//от большего к меньшему
+
+// быстрая сортировка
+void sort_quick_asc(int* mass, int n);//от меньшего к большему
+void sort_quick_desc(int* mass, int n);//от большего к меньшему
+
+// подразрядная сортировка
+void podrazr_asc(int* mass, int n);//от меньшего к большему
+void podrazr_desc(int* mass, int n);//от большего к меньшему
