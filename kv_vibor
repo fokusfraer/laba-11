@@ -1,0 +1,77 @@
+#include <iostream>
+#include "sorts.h"
+using namespace std;
+
+void kv_vibor_asc(int* mass, int n) {
+    if (n > 1) {
+        int razmer = 1;//сколько чисел в одном блоке
+        while (razmer * razmer < n)//пока квадрат меньше n
+            razmer++;
+        int kol_blokov = (n + razmer - 1) / razmer;//сколько всего блоков
+        int* rezult = new int[n];
+        bool* vzyato = new bool[n];
+        int* imin = new int[kol_blokov];
+        for (int i = 0; i < n; i++)
+            vzyato[i] = false;
+        for (int b = 0; b < kol_blokov; b++) {//ищем минимум 
+            imin[b] = -1;
+            for (int j = b * razmer; j < n && j < (b + 1) * razmer; j++)
+                if (imin[b] == -1 || mass[j] < mass[imin[b]])
+                    imin[b] = j;
+        }
+        for (int k = 0; k < n; k++) {//на каждом шаге вкл число
+            int bb = -1;
+            for (int b = 0; b < kol_blokov; b++)//сравниваем минимумы всех блоков
+                if (imin[b] != -1 && (bb == -1 || mass[imin[b]] < mass[imin[bb]]))
+                    bb = b;
+            rezult[k] = mass[imin[bb]];//выкладываем получ число
+            vzyato[imin[bb]] = true;
+            imin[bb] = -1;
+            for (int j = bb * razmer; j < n && j < (bb + 1) * razmer; j++)
+                if (!vzyato[j] && (imin[bb] == -1 || mass[j] < mass[imin[bb]]))
+                    imin[bb] = j;
+        }
+        for (int i = 0; i < n; i++)
+            mass[i] = rezult[i];
+        delete[] rezult;
+        delete[] vzyato;
+        delete[] imin;
+    }
+}
+
+void kv_vibor_desc(int* mass, int n) {
+    if (n > 1) {
+        int razmer = 1;
+        while (razmer * razmer < n)//пока квадрат меньше n
+            razmer++;
+        int kol_blokov = (n + razmer - 1) / razmer;
+        int* rezult = new int[n];
+        bool* vzyato = new bool[n];
+        int* imax = new int[kol_blokov];
+        for (int i = 0; i < n; i++)
+            vzyato[i] = false;
+        for (int b = 0; b < kol_blokov; b++) {// ищем максимум в каждом блоке
+            imax[b] = -1;
+            for (int j = b * razmer; j < n && j < (b + 1) * razmer; j++)
+                if (imax[b] == -1 || mass[j] > mass[imax[b]])
+                    imax[b] = j;
+        }
+        for (int k = 0; k < n; k++) {//на каждом шаге выкладываем одно число
+            int bb = -1;
+            for (int b = 0; b < kol_blokov; b++)//сравниваем максимумы всех блоков
+                if (imax[b] != -1 && (bb == -1 || mass[imax[b]] > mass[imax[bb]]))
+                    bb = b;
+            rezult[k] = mass[imax[bb]];
+            vzyato[imax[bb]] = true;
+            imax[bb] = -1;
+            for (int j = bb * razmer; j < n && j < (bb + 1) * razmer; j++)
+                if (!vzyato[j] && (imax[bb] == -1 || mass[j] > mass[imax[bb]]))
+                    imax[bb] = j;
+        }
+        for (int i = 0; i < n; i++)//переписываем готовый результат в исходный массив
+            mass[i] = rezult[i];
+        delete[] rezult;
+        delete[] vzyato;
+        delete[] imax;
+    }
+}
