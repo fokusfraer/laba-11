@@ -1,0 +1,41 @@
+#include <iostream>
+#include "sorts.h"
+using namespace std;
+
+
+void bin_vst_asc(int* mass, int n) {
+    for (int i = 1; i < n; i++) {//числа левее i  отсортированы
+        int x = mass[i];
+        int left = 0;
+        int right = i;
+        while (left < right) {
+            int mid = (left + right) / 2;//берем число в середине 
+            if (mass[mid] <= x)//если x меньше среднего тогда он будкт спарва 
+                left = mid + 1;
+            else//x меньше среднего ему влево
+                right = mid;
+        }
+        for (int j = i; j > left; j--)//двигаем числа вправо, чтобы освободить клетку
+            mass[j] = mass[j - 1];
+        mass[left] = x;//кладем x в свободеую ячейку
+    }
+}
+
+
+void bin_vst_desc(int* mass, int n) {
+    for (int i = 1; i < n; i++) {//числа левее i  отсортированы
+        int x = mass[i];
+        int left = 0;
+        int right = i;
+        while (left < right) {
+            int mid = (left + right) / 2;//берем число посередине
+            if (mass[mid] >= x)//x не больше среднего числа, значит  направо
+                left = mid + 1;
+            else//x больше среднего числа, значит ему налево
+                right = mid;
+        }
+        for (int j = i; j > left; j--)//двигаем числа вправо, чтобы освободить клетку
+            mass[j] = mass[j - 1];
+        mass[left] = x;//кладем x в освободившуюся ячейку 
+    }
+}
